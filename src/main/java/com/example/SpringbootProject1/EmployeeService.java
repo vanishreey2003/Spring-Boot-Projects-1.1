@@ -15,6 +15,25 @@ public class EmployeeService {
     }
 
     public Employee getemployeedetailsbyid(Long id) {
+
         return employeeRepo.findById(id).orElse(null);
+    }
+    public Employee insertdata(Employee student) {
+        return employeeRepo.save(student);
+    }
+
+    public Employee updatedata(Long id, Employee student1) {
+        Employee r=employeeRepo.findById(id).orElse(null);
+        r.setName(student1.getName());
+        r.setDepartment(student1.getDepartment());
+        return employeeRepo.save(r);
+    }
+
+    public String deletedata(Long id) {
+        employeeRepo.deleteById(id);
+        return "data deleted successfully";
+
+
+
     }
 }
